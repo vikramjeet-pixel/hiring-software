@@ -174,7 +174,56 @@ window.JOBS = [
   },
 ];
 
-// Birmingham roles: add job objects here (same shape as Coventry jobs above).
-// While this list is empty, the Birmingham branch shows NO ACTIVE VACANCIES.
+// Birmingham roles (same shape as Coventry jobs above).
+// If this list is empty, the Birmingham branch shows NO ACTIVE VACANCIES.
 // Apply button for these roles automatically links to the Birmingham form above.
-window.BIRMINGHAM_JOBS = [];
+window.BIRMINGHAM_JOBS = [
+  {
+    "id": "birmingham-floor-assistant",
+    "short": "Floor Assistant",
+    "title": "Floor Assistant",
+    "positions": "5",
+    "department": "Retail Operations",
+    "reportsTo": "Store / Duty Manager",
+    "contract": "Full-Time / Part-Time",
+    "purpose": "Maintain fully stocked, clean, and visually appealing sales aisles while assisting customers and ensuring strict stock rotation standards.",
+    "responsibilities": [
+      "Unpack deliveries and restock shelves efficiently following floor layout guidelines.",
+      "Practice strict First-In, First-Out (FIFO) stock rotation to minimize waste and expired products.",
+      "Conduct routine price checks and update shelf-edge labels (SELs) as instructed.",
+      "Maintain aisle cleanliness, clear packaging waste, and resolve spills immediately to prevent hazards.",
+      "Assist customers in locating products across the store."
+    ],
+    "essential": [
+      "Physical capability to perform manual handling, lifting boxes, and standing for full shifts.",
+      "Excellent teamworking attitude and punctuality."
+    ],
+    "desirable": [
+      "Prior experience in retail shelf replenishment or grocery retail."
+    ]
+  },
+  {
+    "id": "birmingham-till-operator",
+    "short": "Till Operator",
+    "title": "Till Operator / Checkout Assistant",
+    "positions": "3",
+    "department": "Front of House / Operations",
+    "reportsTo": "Store / Duty Manager",
+    "contract": "Full-Time / Part-Time",
+    "purpose": "Deliver efficient, friendly customer service at the checkout while accurately scanning merchandise and handling financial transactions in line with store policies and age-restricted sales legislation.",
+    "responsibilities": [
+      "Scan customer purchases accurately and handle cash, card, and contactless payments.",
+      "Enforce statutory age-verification policies (Challenge 25) for restricted items (alcohol, tobacco, lottery).",
+      "Balance till floats accurately at the start and end of each shift, accounting for all payments and vouchers.",
+      "Keep checkout lanes clean, organized, and adequately stocked with carrier bags and till rolls.",
+      "Handle basic customer inquiries warmly and escalate unresolved issues to the Duty Manager."
+    ],
+    "essential": [
+      "Strong basic numeracy and communication skills; high attention to detail and honesty.",
+      "Ability to remain calm and polite during peak trade hours."
+    ],
+    "desirable": [
+      "Previous experience with retail Point of Sale (POS) systems or cash handling."
+    ]
+  }
+];
