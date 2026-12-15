@@ -2,8 +2,11 @@
 (function () {
   "use strict";
 
-  const jobs = window.JOBS || [];
-  const APPLY_URL = window.APPLY_URL || "https://forms.gle/LsuunCUkdj1DKjkp8";
+  const coventryJobs = window.JOBS || [];
+  const birminghamJobs = window.BIRMINGHAM_JOBS || [];
+  const APPLY_URLS = window.APPLY_URLS || { coventry: window.APPLY_URL, birmingham: window.APPLY_URL };
+  let currentBranch = "coventry";
+  let jobs = coventryJobs;
   const listEl = document.getElementById("job-list");
   const detailEl = document.getElementById("job-detail");
   const rolesGrid = document.getElementById("roles-grid");
@@ -27,6 +30,8 @@
   })();
 
   /* ---------- Left column: job list ---------- */
+  let tabs = [];
+  function renderList() {
   listEl.innerHTML = jobs
     .map(
       (j) => `
@@ -44,8 +49,8 @@
       </li>`
     )
     .join("");
-
-  const tabs = Array.from(listEl.querySelectorAll(".job-tab"));
+  tabs = Array.from(listEl.querySelectorAll(".job-tab"));
+  }
 
   /* ---------- Right column: detail panel ---------- */
   function renderDetail(job) {
@@ -104,7 +109,7 @@
 
         <div class="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <p class="text-neutral-500 text-sm sm:text-base">Applications take around five minutes.</p>
-          <a id="apply-btn" href="${APPLY_URL}" target="_blank" rel="noopener noreferrer"
+          <a id="apply-btn" href="${APPLY_URLS[currentBranch]}" target="_blank" rel="noopener noreferrer"
              class="group inline-flex items-center justify-center gap-2 bg-star-red hover:bg-star-redDark text-white text-base font-medium
                     px-6 py-3 rounded-full transition-colors
                     focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-star-red">
@@ -160,7 +165,9 @@
   // Deep-link support: index.html#security-guard
   /* ---------- Branch selector ---------- */
   function selectBranch(branch) {
-    const isCoventry = branch === "coventry";
+    currentBranch = branch;
+    jobs = branch === "birmingham" ? birminghamJobs : coventryJobs;
+    const hasJobs = jobs.length > 0;
     branchTabs.forEach((t) => {
       const on = t.id === `branch-${branch}`;
       t.setAttribute("aria-selected", on);
@@ -168,19 +175,24 @@
       t.classList.toggle("text-white", on);
       t.classList.toggle("text-neutral-600", !on);
     });
-    rolesGrid.classList.toggle("hidden", !isCoventry);
-    noVacancies.classList.toggle("hidden", isCoventry);
+    rolesGrid.classList.toggle("hidden", !hasJobs);
+    noVacancies.classList.toggle("hidden", hasJobs);
     const statRoles = document.getElementById("stat-roles");
     const statBranch = document.getElementById("stat-branch");
-    if (statRoles) statRoles.textContent = isCoventry ? jobs.length : 0;
-    if (statBranch) statBranch.textContent = isCoventry ? "Coventry" : "Birmingham";
+    if (statRoles) statRoles.textContent = jobs.length;
+    if (statBranch) statBranch.textContent = branch === "birmingham" ? "Birmingham" : "Coventry";
     const heading = document.getElementById("roles-heading");
-    if (heading) heading.textContent = isCoventry ? "Open roles — Coventry" : "Open roles — Birmingham";
+    if (heading) heading.textContent = branch === "birmingham" ? "Open roles — Birmingham" : "Open roles — Coventry";
+    if (hasJobs) {
+      renderList();
+      select(jobs[0].id);
+    }
   }
   branchTabs.forEach((t) =>
     t.addEventListener("click", () => selectBranch(t.id.replace("branch-", "")))
   );
 
+  renderList();
   const fromHash = location.hash.slice(1);
   const valid = jobs.some((j) => j.id === fromHash);
   select(valid ? fromHash : jobs[0].id);

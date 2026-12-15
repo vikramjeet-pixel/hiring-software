@@ -1,7 +1,13 @@
 // Job specifications — STAR SUPERMARKET COVENTRY LIMITED Recruitment Guide
 // Edit this file to add, remove or update roles. The UI renders from this array.
 
-window.APPLY_URL = "https://forms.gle/LsuunCUkdj1DKjkp8";
+// Apply form per branch. Coventry jobs use the Coventry form;
+// any job added under Birmingham automatically uses the Birmingham form.
+window.APPLY_URLS = {
+  coventry: "https://forms.gle/LsuunCUkdj1DKjkp8",
+  birmingham: "https://docs.google.com/forms/d/e/1FAIpQLScAtvkMvRyo2kEaQhWenOZWvTjxXjDIzSmrjpOq3tDj2jzG8w/viewform?usp=publish-editor",
+};
+window.APPLY_URL = window.APPLY_URLS.coventry;
 
 window.JOBS = [
   {
@@ -167,3 +173,8 @@ window.JOBS = [
     desirable: ["Prior security experience within a supermarket or shopping centre setting."],
   },
 ];
+
+// Birmingham roles: add job objects here (same shape as Coventry jobs above).
+// While this list is empty, the Birmingham branch shows NO ACTIVE VACANCIES.
+// Apply button for these roles automatically links to the Birmingham form above.
+window.BIRMINGHAM_JOBS = [];
