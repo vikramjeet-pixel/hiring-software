@@ -6,6 +6,9 @@
   const APPLY_URL = window.APPLY_URL || "https://forms.gle/LsuunCUkdj1DKjkp8";
   const listEl = document.getElementById("job-list");
   const detailEl = document.getElementById("job-detail");
+  const rolesGrid = document.getElementById("roles-grid");
+  const noVacancies = document.getElementById("no-vacancies");
+  const branchTabs = Array.from(document.querySelectorAll(".branch-tab"));
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -155,8 +158,32 @@
   });
 
   // Deep-link support: index.html#security-guard
+  /* ---------- Branch selector ---------- */
+  function selectBranch(branch) {
+    const isCoventry = branch === "coventry";
+    branchTabs.forEach((t) => {
+      const on = t.id === `branch-${branch}`;
+      t.setAttribute("aria-selected", on);
+      t.classList.toggle("bg-star-red", on);
+      t.classList.toggle("text-white", on);
+      t.classList.toggle("text-neutral-600", !on);
+    });
+    rolesGrid.classList.toggle("hidden", !isCoventry);
+    noVacancies.classList.toggle("hidden", isCoventry);
+    const statRoles = document.getElementById("stat-roles");
+    const statBranch = document.getElementById("stat-branch");
+    if (statRoles) statRoles.textContent = isCoventry ? jobs.length : 0;
+    if (statBranch) statBranch.textContent = isCoventry ? "Coventry" : "Birmingham";
+    const heading = document.getElementById("roles-heading");
+    if (heading) heading.textContent = isCoventry ? "Open roles — Coventry" : "Open roles — Birmingham";
+  }
+  branchTabs.forEach((t) =>
+    t.addEventListener("click", () => selectBranch(t.id.replace("branch-", "")))
+  );
+
   const fromHash = location.hash.slice(1);
   const valid = jobs.some((j) => j.id === fromHash);
   select(valid ? fromHash : jobs[0].id);
   if (valid) requestAnimationFrame(() => document.getElementById("roles").scrollIntoView());
 })();
+

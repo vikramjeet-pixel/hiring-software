@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Careers at STAR SUPERMARKET COVENTRY LIMITED | Jobs in Coventry</title>
-  <meta name="description" content="Join STAR SUPERMARKET COVENTRY LIMITED. Explore open roles in Coventry — till operators, shop floor, warehouse, goods in, accounts, management and security." />
+  <title>Careers at Star Supermarket | Coventry & Birmingham Jobs</title>
+  <meta name="description" content="Join Star Supermarket. Explore open roles at our Coventry and Birmingham branches." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="assets/logo.png" />
 
@@ -43,8 +43,8 @@
         <img src="assets/logo.png" alt="STAR SUPERMARKET COVENTRY LIMITED" class="h-10 sm:h-11 w-auto" />
       </a>
 
-      <p class="hidden md:block text-sm text-neutral-500" aria-label="Branch location">
-        Coventry
+      <p class="hidden md:block text-sm text-neutral-500" aria-label="Branch locations">
+        Coventry &nbsp;·&nbsp; Birmingham
       </p>
 
       <a href="#roles" id="nav-cta"
@@ -58,16 +58,20 @@
     <!-- ============ INTRO ============ -->
     <section id="intro">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-8 lg:pt-14 lg:pb-10">
-        <p class="text-sm text-star-green font-medium mb-3">Careers at STAR SUPERMARKET COVENTRY LIMITED</p>
+        <p class="text-sm text-star-green font-medium mb-3">Careers at Star Supermarket</p>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight max-w-3xl">
           Join the team at your local Star.
         </h1>
         <p class="mt-3 max-w-2xl text-lg text-neutral-600">
-          We're hiring for our Coventry store. Choose a role below to see what it involves and who we're looking for.
+          Choose your branch below to see open roles and what they involve.
         </p>
         <p class="mt-5 text-sm sm:text-base text-neutral-500">
-          <span id="stat-roles">7</span> open roles &nbsp;·&nbsp; Coventry store
+          <span id="stat-roles">7</span> open roles &nbsp;·&nbsp; <span id="stat-branch">Coventry</span> branch
         </p>
+        <div class="mt-6 inline-flex rounded-full border border-neutral-200 p-1" role="tablist" aria-label="Choose branch">
+          <button type="button" id="branch-coventry" role="tab" aria-selected="true" class="branch-tab px-5 py-2 rounded-full text-sm sm:text-base font-medium transition-colors bg-star-red text-white">Coventry</button>
+          <button type="button" id="branch-birmingham" role="tab" aria-selected="false" class="branch-tab px-5 py-2 rounded-full text-sm sm:text-base font-medium transition-colors text-neutral-600 hover:text-star-ink">Birmingham</button>
+        </div>
       </div>
     </section>
 
@@ -77,7 +81,7 @@
         <h2 id="roles-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight">Open roles</h2>
         <p class="text-neutral-500 mt-1 text-sm sm:text-base">Select a role to view the full job description.</p>
 
-        <div class="mt-6 sm:mt-8 grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div id="roles-grid" class="mt-6 sm:mt-8 grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <!-- Left: job list -->
           <aside class="lg:col-span-4 lg:sticky lg:top-20">
             <ul id="job-list" role="tablist" aria-label="Job categories" aria-orientation="vertical" class="space-y-1"></ul>
@@ -85,6 +89,10 @@
 
           <!-- Right: detail panel -->
           <article id="job-detail" role="tabpanel" aria-live="polite" class="lg:col-span-8 scroll-mt-20"></article>
+        </div>
+        <div id="no-vacancies" class="hidden mt-6 sm:mt-8 rounded-2xl border border-neutral-200 bg-neutral-50 px-6 py-14 text-center">
+          <p class="text-2xl sm:text-3xl font-semibold tracking-tight">NO ACTIVE VACANCIES</p>
+          <p class="mt-2 text-neutral-500">There are currently no open roles at our Birmingham branch. Please check back soon.</p>
         </div>
       </div>
     </section>
@@ -121,7 +129,7 @@
     <section id="equal-opportunities" class="border-t border-neutral-100">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
         <p class="max-w-3xl text-sm sm:text-base text-neutral-500">
-          <span class="text-star-ink font-medium">STAR SUPERMARKET COVENTRY LIMITED is an equal opportunity employer.</span>
+          <span class="text-star-ink font-medium">Star Supermarket is an equal opportunity employer.</span>
           All employment decisions are based on business needs, job requirements and individual qualifications, without regard to race, colour, religion, sex, national origin, age, disability, sexual orientation, gender identity, or any other status protected by the UK Equality Act 2010.
         </p>
       </div>
@@ -131,8 +139,8 @@
   <!-- ============ FOOTER ============ -->
   <footer class="border-t border-neutral-100">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-sm text-neutral-500">
-      <p>© <span id="year"></span> STAR SUPERMARKET COVENTRY LIMITED</p>
-      <p>Coventry</p>
+      <p>© <span id="year"></span> Star Supermarket</p>
+      <p>Coventry &nbsp;·&nbsp; Birmingham</p>
     </div>
   </footer>
 
